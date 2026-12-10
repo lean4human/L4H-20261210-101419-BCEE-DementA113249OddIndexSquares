@@ -1,0 +1,117 @@
+{
+  "clauses": [
+    {
+      "excerpt": "For each $m\\in\\mathbb{N}$, let $(a_{m,k})_{k\\ge 0}$ be the integer sequence with initial values",
+      "id": "family-domain",
+      "lean_fragment": "def dementA113249 (m : ℕ) : ℕ → ℤ",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{m,0} &= -1",
+      "id": "initial-0",
+      "lean_fragment": "  | 0 => -1",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{m,1} &= 4",
+      "id": "initial-1",
+      "lean_fragment": "  | 1 => 4",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{m,2} &= -13+6(m-1)+3(m-1)^2",
+      "id": "initial-2",
+      "lean_fragment": "  | 2 => -13 + 6 * ((m : ℤ) - 1) + 3 * ((m : ℤ) - 1) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{m,3} &= (-8+m^2)^2",
+      "id": "initial-3",
+      "lean_fragment": "  | 3 => (-8 + (m : ℤ) ^ 2) ^ 2",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "a_{m,k+4}=m^4a_{m,k}+(2m)^2a_{m,k+1}-4a_{m,k+3}\\qquad(k\\ge 0).",
+      "id": "recurrence",
+      "lean_fragment": "  | n + 4 => (m : ℤ) ^ 4 * dementA113249 m n + (2 * (m : ℤ)) ^ 2 * dementA113249 m (n + 1) - 4 * dementA113249 m (n + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The natural numbers include $0$. The initial values and recurrence use integer arithmetic, including the subtraction in $m-1$.",
+      "id": "arithmetic-and-zero",
+      "lean_fragment": "def dementA113249 (m : ℕ) : ℕ → ℤ\n  | 0 => -1\n  | 1 => 4\n  | 2 => -13 + 6 * ((m : ℤ) - 1) + 3 * ((m : ℤ) - 1) ^ 2\n  | 3 => (-8 + (m : ℤ) ^ 2) ^ 2\n  | n + 4 => (m : ℤ) ^ 4 * dementA113249 m n + (2 * (m : ℤ)) ^ 2 * dementA113249 m (n + 1) - 4 * dementA113249 m (n + 3)",
+      "source": "README.md"
+    },
+    {
+      "excerpt": "The conjecture is that for every $m,n\\in\\mathbb{N}$ there is a $z\\in\\mathbb{Z}$ such that $a_{m,2n+1}=z^2$.",
+      "id": "odd-index-square",
+      "lean_fragment": "∀ m n : ℕ, IsSquare (dementA113249 m (2 * n + 1))",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "open-question",
+  "producer_operation": "site-publication-c13adc8709478eadf87467d71bb03c2b968bf125",
+  "reading": {
+    "en": {
+      "contribution": "The target records the four initial values, the recurrence and the universally quantified square assertion for all natural parameters and odd indices. It is the affirmative proposition posed in the first OEIS comment.",
+      "credit": "Creighton Dement is credited for the conjecture in OEIS A113249, whose Author field is dated 20 October 2005. Robert Israel recorded square formulas for the member with parameter 3 on 23 October 2017. TrureTuring provides a separate uniform Lean proof at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+      "motivation": "The fourth-order integer recurrence mixes index parities. Dement singled out its odd subsequence and asked whether its values are squares uniformly over the natural parameter.",
+      "statement": "For each $m\\in\\mathbb{N}$, let $(a_{m,k})_{k\\ge 0}$ be the integer sequence with initial values\n\n$$\n\\begin{aligned}\na_{m,0} &= -1, & a_{m,1} &= 4, \\\\\na_{m,2} &= -13+6(m-1)+3(m-1)^2, & a_{m,3} &= (-8+m^2)^2\n\\end{aligned}\n$$\n\nand recurrence\n\n$$\na_{m,k+4}=m^4a_{m,k}+(2m)^2a_{m,k+1}-4a_{m,k+3}\\qquad(k\\ge 0).\n$$\n\nThe conjecture is that for every $m,n\\in\\mathbb{N}$ there is a $z\\in\\mathbb{Z}$ such that $a_{m,2n+1}=z^2$.",
+      "title": "Dement’s odd-index square conjecture for OEIS A113249"
+    },
+    "zh": {
+      "contribution": "冻结目标刻画四个初值及递推，并对所有含零的自然数参数和奇数下标断言相应的数列项为整数平方。",
+      "credit": "猜想归于 Creighton Dement，OEIS A113249 的 Author 栏署期为 2005 年 10 月 20 日。Robert Israel 在 2017 年 10 月 23 日给出了参数为 3 的平方恒等式。TrureTuring 在固定提交 1161e97e2525bf5f234321685d4420c8c52f30a4 给出了全称命题的 Lean 证明。",
+      "motivation": "这条四阶整数递推同时涉及奇数和偶数下标。Dement 在 OEIS A113249 中提出，整个数列族的奇数下标项是否都是平方数。",
+      "statement": "对每个 $m\\in\\mathbb{N}$，设 $(a_{m,k})_{k\\ge 0}$ 为具有以下初值的整数数列。\n\n$$\n\\begin{aligned}\na_{m,0} &= -1, & a_{m,1} &= 4, \\\\\na_{m,2} &= -13+6(m-1)+3(m-1)^2, & a_{m,3} &= (-8+m^2)^2\n\\end{aligned}\n$$\n\n其递推关系为\n\n$$\na_{m,k+4}=m^4a_{m,k}+(2m)^2a_{m,k+1}-4a_{m,k+3}\\qquad(k\\ge 0).\n$$\n\n猜想断言，对任意 $m,n\\in\\mathbb{N}$，都存在 $z\\in\\mathbb{Z}$ 使得 $a_{m,2n+1}=z^2$。",
+      "title": "Dement 关于 OEIS A113249 奇数下标项的平方数猜想"
+    }
+  },
+  "repository": "lean4human/L4H-20261210-101419-BCEE-DementA113249OddIndexSquares",
+  "review_scope": {
+    "boundary_cases": "Offset 0 and the m=0 cross-reference match the Lean domains. At n=0 the chosen index is 1. At k=0 the first recursive index is 4. At m=0 the difference m−1 in the seed is the integer −1.",
+    "correspondence": {
+      "conclusion": "For every m and n, the integer at index 2*n+1 is an integer square. IsSquare records squarehood with the witness allowed to depend on both inputs.",
+      "correspondence": "The frozen English manuscript and both decoded translations agree with the OEIS family and conjecture. The positive Lean proposition uses the same domain, terms, and scope.",
+      "definitions": "For each natural parameter m, dementA113249 returns an integer at each natural index. The four initial values are followed by the Name recurrence shifted from current index n to k+4.",
+      "hypotheses": "Both m and n range over the natural numbers including zero. The indexing starts at zero and casts in the recurrence and seeds put all value arithmetic in the integers.",
+      "reviewer": "site-review-PSBgCCTrgDLS85DLaJKkpFRloeYHnNm0ppPnsuugpxU",
+      "scope": "The conjecture concerns the entire family. A113249 displays its member at m=3, and Robert Israel records formulas for that member in Comments and Formula. TrureTuring provides the separately credited full Lean result.",
+      "source_statement": "The Comments field of OEIS A113249 opens with “Conjecture: a(m, 2*n+1) is a perfect square for all m, n.” Name gives the family and Offset starts it at zero."
+    },
+    "dependencies": "The target imports Mathlib for integer arithmetic and IsSquare and defines its own recursive family. The separately pinned TrureTuring declaration is used in the proposed solution.",
+    "domains": "The parameter and sequence index are natural numbers, and the sequence values and the square witness are integers. In the closed target this is implemented by ℕ binders, a ℤ codomain and IsSquare at ℤ.",
+    "nonvacuity": "The four explicit seeds and lower-index recurrence supply a value at every natural index for every natural parameter. The domain includes m=0 and n=0, and the square condition applies to each evaluated odd term.",
+    "preparer": "site-publication-c13adc8709478eadf87467d71bb03c2b968bf125",
+    "reviewer": "site-review-PSBgCCTrgDLS85DLaJKkpFRloeYHnNm0ppPnsuugpxU",
+    "source_sha256": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8",
+    "target_digest": "600d003370f4b19ac2445b70cfd7dc9f2542511671590e49c821cec3f15da83d"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Creighton Dement"
+    ],
+    "locator": "OEIS A113249, Comments, first sentence (“Conjecture: a(m, 2*n+1) is a perfect square for all m, n.”). The recurrence and four initial values are in Name. Offset records the starting index 0.",
+    "path": "README.md",
+    "prior_credit": "Robert Israel gives an odd-index square formula for the m = 3 sequence in the 23 October 2017 OEIS comment. TrureTuring proves the conjecture for every natural parameter and index in D5.S1.Recurrence.OEISA113249OddIndexSquares.result at revision 1161e97e2525bf5f234321685d4420c8c52f30a4.",
+    "revision": "c13adc8709478eadf87467d71bb03c2b968bf125",
+    "sha256": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8"
+  },
+  "source_digest": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8",
+  "sources": {
+    "README.md": {
+      "sha256": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\ndef dementA113249 (m : ℕ) : ℕ → ℤ\n  | 0 => -1\n  | 1 => 4\n  | 2 => -13 + 6 * ((m : ℤ) - 1) + 3 * ((m : ℤ) - 1) ^ 2\n  | 3 => (-8 + (m : ℤ) ^ 2) ^ 2\n  | n + 4 => (m : ℤ) ^ 4 * dementA113249 m n + (2 * (m : ℤ)) ^ 2 * dementA113249 m (n + 1) - 4 * dementA113249 m (n + 3)\n\ndef wishpool_target_prop : Prop :=\n  ∀ m n : ℕ, IsSquare (dementA113249 m (2 * n + 1))\n",
+    "state": "preparing",
+    "target_digest": "600d003370f4b19ac2445b70cfd7dc9f2542511671590e49c821cec3f15da83d"
+  },
+  "target_id": "proposition"
+}

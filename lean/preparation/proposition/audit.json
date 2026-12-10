@@ -1,0 +1,109 @@
+{
+  "clauses": [
+    {
+      "boundary_cases": "The Offset field starts at zero, and the Comments cross-references explicitly include m=0.",
+      "clause": "family-domain",
+      "conclusion": "The type of dementA113249 is the integer-valued family described in the frozen manuscript.",
+      "definitions": "The notation a_{m,k} is the result of applying the family to parameter m and index k.",
+      "dependencies": "The codomain is Lean Int and the two inputs use Lean Nat. The definition is given directly in Target.lean.",
+      "hypotheses": "The parameter and index have the natural-number domain and the sequence has integer values.",
+      "nonvacuity": "Every natural parameter specifies a sequence because the four seeds and recursive branches cover every index.",
+      "quantifiers": "Each natural m determines a sequence on all natural indices k, including k=0.",
+      "scope_and_credit": "Dement defines the family in the OEIS Name field, where the integer sequence displayed is the m=3 member.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the same zero-index seed is −1, consistent with both the integer codomain and the zero offset.",
+      "clause": "initial-0",
+      "conclusion": "The literal −1 on the manuscript’s first displayed line is preserved at the integer codomain.",
+      "definitions": "The first branch assigns the integer negative one at index zero.",
+      "dependencies": "The literal is interpreted using the integer codomain declared on dementA113249.",
+      "hypotheses": "The branch selects index 0 with the parameter still ranging over all natural numbers.",
+      "nonvacuity": "The zero-index term is supplied explicitly and is available to the first recursive branch at index 4.",
+      "quantifiers": "The zero-index seed applies for each natural m under the family definition.",
+      "scope_and_credit": "The −1 seed is an entry of Dement’s general family in the OEIS Name field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At n=0 the final assertion concerns precisely index 1, whose value is 4.",
+      "clause": "initial-1",
+      "conclusion": "The manuscript and Lean specify the same integer seed at the first odd index.",
+      "definitions": "The second branch fixes the integer value 4 for the sequence term at index 1.",
+      "dependencies": "The integer codomain fixes the type of the literal 4 and of the term passed to IsSquare at n=0.",
+      "hypotheses": "The branch selects index 1 and carries the same natural parameter as the other branches.",
+      "nonvacuity": "The explicit integer 4 provides the first odd term of the defined sequence for each parameter.",
+      "quantifiers": "The index-one seed applies for every natural parameter m, including zero.",
+      "scope_and_credit": "The index-one seed belongs to Dement’s description of the entire family in the Name field.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the difference is −1 and this branch gives −16. At m=1 both difference terms vanish.",
+      "clause": "initial-2",
+      "conclusion": "The coefficients, signs, and square in the manuscript agree with the Lean index-two branch.",
+      "definitions": "The branch sums −13, six times the integer difference m−1, and three times its square.",
+      "dependencies": "Both casts are explicit in the frozen branch, and the exponent 2 applies to the full parenthesized difference.",
+      "hypotheses": "The cast from m to Int precedes subtraction. This implements the stated integer arithmetic.",
+      "nonvacuity": "This formula uniquely supplies the index-two seed for each parameter, including cases with negative values.",
+      "quantifiers": "The index-two formula applies to every natural parameter m with no lower bound beyond zero.",
+      "scope_and_credit": "The polynomial in the index-two seed is taken from Dement’s family definition in OEIS A113249 Name.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "For m=0 the inner expression is −8. When m=3 it is 1, matching the index-three value in the displayed member.",
+      "clause": "initial-3",
+      "conclusion": "Lean preserves both powers and the parentheses giving the square of the full inner expression.",
+      "definitions": "The branch squares the entire integer −8+m², with m cast to Int before taking its power.",
+      "dependencies": "The two integer powers use the standard exponent operation and the fixed integer cast on m.",
+      "hypotheses": "At index 3 the family still uses the same unrestricted natural parameter and integer codomain.",
+      "nonvacuity": "The seed supplies a well-defined index-three value for every parameter prior to applying the recurrence.",
+      "quantifiers": "The index-three seed applies for each natural m and provides the value for n=1 in the odd subsequence.",
+      "scope_and_credit": "The Name field assigns this seed throughout Dement’s family. The displayed data specialize it at m=3.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At k=0 the branch reads indices 0, 1, and 3. All are among the four fixed initial values.",
+      "clause": "recurrence",
+      "conclusion": "The coefficients are m⁴, (2m)², and −4 with no contribution at k+2. Lean uses n as its local name for k.",
+      "definitions": "Shifting the OEIS current index to k+4 sends its n−4, n−3, and n−1 to k, k+1, and k+3 at the same parameter.",
+      "dependencies": "The recursive calls retain the outer m and use natural indices, with integer coefficient arithmetic in the branch.",
+      "hypotheses": "The branch is selected starting at index 4, and its coefficients and products are calculated in the integers.",
+      "nonvacuity": "Each recursive argument is strictly smaller than k+4, so the seeds and recurrence determine the whole family.",
+      "quantifiers": "For every natural m and every k≥0, the recurrence determines a_{m,k+4} from earlier terms.",
+      "scope_and_credit": "The recurrence is Dement’s Name formula. At m=3 the coefficients specialize to the recurrence also listed by Colin Barker.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "At m=0 the index-two seed contains a genuine negative difference, and the first recursive branch remains defined.",
+      "clause": "arithmetic-and-zero",
+      "conclusion": "Lean preserves the integer-valued seeds and recurrence over the full range of natural parameters.",
+      "definitions": "The family has codomain Int and explicitly embeds m into the integers before forming the seed and recurrence coefficients.",
+      "dependencies": "The casts in the branches and the ℤ codomain implement the arithmetic convention using Mathlib and Lean arithmetic.",
+      "hypotheses": "The manuscript fixes ordinary integer subtraction in m−1, including when m=0.",
+      "nonvacuity": "Natural zero is admitted directly, and the integer codomain permits the stated negative seeds.",
+      "quantifiers": "Both the parameter and the sequence index include zero, as does the later natural binder n for odd indices.",
+      "scope_and_credit": "OEIS Offset and the m=0 cross-reference support the zero boundary. The negative seed shows why values are modeled in the integers.",
+      "verdict": "matches"
+    },
+    {
+      "boundary_cases": "The binder n starts at zero, so 2*n+1 starts at index 1 and then ranges over 3, 5, and all later odd indices.",
+      "clause": "odd-index-square",
+      "conclusion": "Integer squarehood expresses the affirmative assertion that the selected term equals z² for an integer z.",
+      "definitions": "The argument to IsSquare is the value of the defined family at the odd index 2*n+1.",
+      "dependencies": "The target uses Mathlib IsSquare over the integer codomain. The upstream result is a separate proof of the same assertion.",
+      "hypotheses": "The property uses the fixed family and applies to all natural parameters and odd-index enumerators.",
+      "nonvacuity": "The sequence value exists for every m,n, and n=0 concretely asks for squarehood of the initial term 4.",
+      "quantifiers": "Lean universally binds m and n in ℕ. The IsSquare witness is existential in ℤ after both inputs are chosen.",
+      "scope_and_credit": "Dement’s first OEIS comment states the full conjecture. Israel’s formulas concern m=3, while TrureTuring result addresses all m,n.",
+      "verdict": "matches"
+    }
+  ],
+  "disposition": "supported",
+  "omitted_source_clauses": [],
+  "proposal_digest": "a43a42884b220e1543c80c79041ea8b2011be3c505535eda120fc878cfacafe5",
+  "repository": "lean4human/L4H-20261210-101419-BCEE-DementA113249OddIndexSquares",
+  "reviewer_operation": "site-review-PSBgCCTrgDLS85DLaJKkpFRloeYHnNm0ppPnsuugpxU",
+  "schema": "mathesis.paper-target-audit.v1",
+  "source_completeness_argument": "The frozen statement covers the integer-valued family for every natural parameter, all four seeds, the full shifted recurrence, index zero, integer subtraction and the universal claim at 2*n+1 with an integer square witness. These clauses match the OEIS Name, Offset and first Comments sentence. The m=3 formulas in the second Comments entry and Formula concern the displayed member. The frozen affirmative target covers the entire family in Dement’s conjecture.",
+  "source_digest": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8",
+  "target_id": "proposition"
+}
