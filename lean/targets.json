@@ -24,6 +24,30 @@
           "value": "递推式同时用到奇数和偶数下标的项。猜想刻画整个数列族的奇数下标子列，OEIS A113249 展示其中 $m=3$ 的数列。"
         }
       },
+      "review": {
+        "boundary_cases": "Offset 0 and the m=0 cross-reference match the Lean domains. At n=0 the chosen index is 1. At k=0 the first recursive index is 4. At m=0 the difference m−1 in the seed is the integer −1.",
+        "correspondence": {
+          "conclusion": "For every m and n, the integer at index 2*n+1 is an integer square. IsSquare records squarehood with the witness allowed to depend on both inputs.",
+          "correspondence": "The frozen English manuscript and both decoded translations agree with the OEIS family and conjecture. The positive Lean proposition uses the same domain, terms, and scope.",
+          "definitions": "For each natural parameter m, dementA113249 returns an integer at each natural index. The four initial values are followed by the Name recurrence shifted from current index n to k+4.",
+          "hypotheses": "Both m and n range over the natural numbers including zero. The indexing starts at zero and casts in the recurrence and seeds put all value arithmetic in the integers.",
+          "reviewer": "site-review-PSBgCCTrgDLS85DLaJKkpFRloeYHnNm0ppPnsuugpxU",
+          "scope": "The conjecture concerns the entire family. A113249 displays its member at m=3, and Robert Israel records formulas for that member in Comments and Formula. TrureTuring provides the separately credited full Lean result.",
+          "source_statement": "The Comments field of OEIS A113249 opens with “Conjecture: a(m, 2*n+1) is a perfect square for all m, n.” Name gives the family and Offset starts it at zero."
+        },
+        "dependencies": "The target imports Mathlib for integer arithmetic and IsSquare and defines its own recursive family. The separately pinned TrureTuring declaration is used in the proposed solution.",
+        "domains": "The parameter and sequence index are natural numbers, and the sequence values and the square witness are integers. In the closed target this is implemented by ℕ binders, a ℤ codomain and IsSquare at ℤ.",
+        "evidence": {
+          "audit_sha256": "57e8a7705efe84aaa35c44f2701f0a41db90783a182238b3d27a7ac6716ce529",
+          "owner_pull_request": 1,
+          "proposal_sha256": "a43a42884b220e1543c80c79041ea8b2011be3c505535eda120fc878cfacafe5"
+        },
+        "nonvacuity": "The four explicit seeds and lower-index recurrence supply a value at every natural index for every natural parameter. The domain includes m=0 and n=0, and the square condition applies to each evaluated odd term.",
+        "preparer": "site-publication-c13adc8709478eadf87467d71bb03c2b968bf125",
+        "reviewer": "site-review-PSBgCCTrgDLS85DLaJKkpFRloeYHnNm0ppPnsuugpxU",
+        "source_sha256": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8",
+        "target_digest": "600d003370f4b19ac2445b70cfd7dc9f2542511671590e49c821cec3f15da83d"
+      },
       "source": {
         "authors": [
           "Creighton Dement"
@@ -34,7 +58,7 @@
         "revision": "c13adc8709478eadf87467d71bb03c2b968bf125",
         "sha256": "d401c8707ff31f1553ed07bfc8cfd84407c34e8736f2083209c287c185324bb8"
       },
-      "state": "preparing",
+      "state": "ready",
       "target_digest": "600d003370f4b19ac2445b70cfd7dc9f2542511671590e49c821cec3f15da83d"
     }
   }
